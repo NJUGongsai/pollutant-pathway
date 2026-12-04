@@ -1,0 +1,574 @@
+{
+  "version": "C09_COFACTOR_DICT_R1_20261202 (frozen before fact computation)",
+  "matching": "case-insensitive; whitespace, hyphen, underscore, parentheses, brackets, commas removed; unicode super/subscripts folded; leading integer coefficient ('2 H2O') stripped and applied",
+  "use": "only for members whose answer SMILES is blank or fails RDKit parse/sanitize",
+  "entries": [
+    {
+      "canonical": "NAD+",
+      "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+      "synonyms": [
+        "NAD",
+        "NAD(+)",
+        "NAD⁺",
+        "nicotinamide adenine dinucleotide",
+        "oxidized NAD",
+        "NAD+ (oxidized)"
+      ],
+      "heavy_atom_formula": {
+        "C": 21,
+        "N": 7,
+        "O": 14,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "NADH",
+      "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+      "synonyms": [
+        "NADH + H+",
+        "NADH+H+",
+        "reduced NAD",
+        "NADH2"
+      ],
+      "heavy_atom_formula": {
+        "C": 21,
+        "N": 7,
+        "O": 14,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "NADP+",
+      "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+      "synonyms": [
+        "NADP",
+        "NADP(+)",
+        "NADP⁺",
+        "NAD(P)+",
+        "NAD(P)",
+        "NAD(P)⁺",
+        "oxidized NADP"
+      ],
+      "heavy_atom_formula": {
+        "C": 21,
+        "N": 7,
+        "O": 17,
+        "P": 3
+      }
+    },
+    {
+      "canonical": "NADPH",
+      "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+      "synonyms": [
+        "NADPH + H+",
+        "NADPH+H+",
+        "NAD(P)H",
+        "NAD(P)H + H+",
+        "reduced NADP"
+      ],
+      "heavy_atom_formula": {
+        "C": 21,
+        "N": 7,
+        "O": 17,
+        "P": 3
+      }
+    },
+    {
+      "canonical": "FAD",
+      "smiles": "Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(CC(O)C(O)C(O)COP(=O)(O)OP(=O)(O)OCC3OC(n4cnc5c(N)ncnc54)C(O)C3O)c2cc1C",
+      "synonyms": [
+        "flavin adenine dinucleotide"
+      ],
+      "heavy_atom_formula": {
+        "C": 27,
+        "N": 9,
+        "O": 15,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "FADH2",
+      "smiles": "Cc1cc2Nc3c(=O)[nH]c(=O)[nH]c3N(CC(O)C(O)C(O)COP(=O)(O)OP(=O)(O)OCC3OC(n4cnc5c(N)ncnc54)C(O)C3O)c2cc1C",
+      "synonyms": [
+        "FADH₂",
+        "reduced FAD"
+      ],
+      "heavy_atom_formula": {
+        "C": 27,
+        "N": 9,
+        "O": 15,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "FMN",
+      "smiles": "Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(CC(O)C(O)C(O)COP(=O)(O)O)c2cc1C",
+      "synonyms": [
+        "flavin mononucleotide",
+        "riboflavin 5'-phosphate"
+      ],
+      "heavy_atom_formula": {
+        "C": 17,
+        "N": 4,
+        "O": 9,
+        "P": 1
+      }
+    },
+    {
+      "canonical": "FMNH2",
+      "smiles": "Cc1cc2Nc3c(=O)[nH]c(=O)[nH]c3N(CC(O)C(O)C(O)COP(=O)(O)O)c2cc1C",
+      "synonyms": [
+        "FMNH₂",
+        "reduced FMN"
+      ],
+      "heavy_atom_formula": {
+        "C": 17,
+        "N": 4,
+        "O": 9,
+        "P": 1
+      }
+    },
+    {
+      "canonical": "CoA",
+      "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCS",
+      "synonyms": [
+        "CoA-SH",
+        "CoASH",
+        "coenzyme A",
+        "HS-CoA",
+        "coenzyme A-SH"
+      ],
+      "heavy_atom_formula": {
+        "C": 21,
+        "N": 7,
+        "O": 16,
+        "P": 3,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "acetyl-CoA",
+      "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCSC(C)=O",
+      "synonyms": [
+        "acetyl coenzyme A",
+        "AcCoA",
+        "acetyl-S-CoA"
+      ],
+      "heavy_atom_formula": {
+        "C": 23,
+        "N": 7,
+        "O": 17,
+        "P": 3,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "succinyl-CoA",
+      "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)O",
+      "synonyms": [
+        "succinyl coenzyme A",
+        "succinyl-S-CoA"
+      ],
+      "heavy_atom_formula": {
+        "C": 25,
+        "N": 7,
+        "O": 19,
+        "P": 3,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "ATP",
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "synonyms": [
+        "adenosine triphosphate",
+        "adenosine 5'-triphosphate"
+      ],
+      "heavy_atom_formula": {
+        "C": 10,
+        "N": 5,
+        "O": 13,
+        "P": 3
+      }
+    },
+    {
+      "canonical": "ADP",
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "synonyms": [
+        "adenosine diphosphate",
+        "adenosine 5'-diphosphate"
+      ],
+      "heavy_atom_formula": {
+        "C": 10,
+        "N": 5,
+        "O": 10,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "AMP",
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+      "synonyms": [
+        "adenosine monophosphate",
+        "adenosine 5'-monophosphate"
+      ],
+      "heavy_atom_formula": {
+        "C": 10,
+        "N": 5,
+        "O": 7,
+        "P": 1
+      }
+    },
+    {
+      "canonical": "PPi",
+      "smiles": "OP(=O)(O)OP(=O)(O)O",
+      "synonyms": [
+        "diphosphate",
+        "pyrophosphate",
+        "inorganic pyrophosphate",
+        "inorganic diphosphate"
+      ],
+      "heavy_atom_formula": {
+        "O": 7,
+        "P": 2
+      }
+    },
+    {
+      "canonical": "Pi",
+      "smiles": "OP(=O)(O)O",
+      "synonyms": [
+        "phosphate",
+        "orthophosphate",
+        "inorganic phosphate",
+        "phosphoric acid",
+        "HPO4 2-",
+        "HPO4^2-"
+      ],
+      "heavy_atom_formula": {
+        "O": 4,
+        "P": 1
+      }
+    },
+    {
+      "canonical": "SAM",
+      "smiles": "C[S+](CCC(N)C(=O)O)CC1OC(n2cnc3c(N)ncnc32)C(O)C1O",
+      "synonyms": [
+        "S-adenosyl-L-methionine",
+        "S-adenosylmethionine",
+        "AdoMet",
+        "SAM-e"
+      ],
+      "heavy_atom_formula": {
+        "C": 15,
+        "N": 6,
+        "O": 5,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "SAH",
+      "smiles": "NC(CCSCC1OC(n2cnc3c(N)ncnc32)C(O)C1O)C(=O)O",
+      "synonyms": [
+        "S-adenosyl-L-homocysteine",
+        "S-adenosylhomocysteine",
+        "AdoHcy"
+      ],
+      "heavy_atom_formula": {
+        "C": 14,
+        "N": 6,
+        "O": 5,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "O2",
+      "smiles": "O=O",
+      "synonyms": [
+        "oxygen",
+        "dioxygen",
+        "molecular oxygen",
+        "O₂"
+      ],
+      "heavy_atom_formula": {
+        "O": 2
+      }
+    },
+    {
+      "canonical": "H2O",
+      "smiles": "O",
+      "synonyms": [
+        "water",
+        "H₂O"
+      ],
+      "heavy_atom_formula": {
+        "O": 1
+      }
+    },
+    {
+      "canonical": "H+",
+      "smiles": "[H+]",
+      "synonyms": [
+        "proton",
+        "H⁺",
+        "hydrogen ion"
+      ],
+      "heavy_atom_formula": {
+        "H": 1
+      }
+    },
+    {
+      "canonical": "CO2",
+      "smiles": "O=C=O",
+      "synonyms": [
+        "carbon dioxide",
+        "CO₂"
+      ],
+      "heavy_atom_formula": {
+        "C": 1,
+        "O": 2
+      }
+    },
+    {
+      "canonical": "bicarbonate",
+      "smiles": "OC(=O)[O-]",
+      "synonyms": [
+        "HCO3-",
+        "HCO3",
+        "HCO₃⁻",
+        "hydrogencarbonate",
+        "hydrogen carbonate"
+      ],
+      "heavy_atom_formula": {
+        "C": 1,
+        "O": 3
+      }
+    },
+    {
+      "canonical": "NH3",
+      "smiles": "N",
+      "synonyms": [
+        "ammonia",
+        "NH₃"
+      ],
+      "heavy_atom_formula": {
+        "N": 1
+      }
+    },
+    {
+      "canonical": "ammonium",
+      "smiles": "[NH4+]",
+      "synonyms": [
+        "NH4+",
+        "NH4",
+        "NH₄⁺"
+      ],
+      "heavy_atom_formula": {
+        "N": 1
+      }
+    },
+    {
+      "canonical": "chloride",
+      "smiles": "[Cl-]",
+      "synonyms": [
+        "Cl-",
+        "Cl⁻",
+        "chloride ion"
+      ],
+      "heavy_atom_formula": {
+        "Cl": 1
+      }
+    },
+    {
+      "canonical": "bromide",
+      "smiles": "[Br-]",
+      "synonyms": [
+        "Br-",
+        "Br⁻",
+        "bromide ion"
+      ],
+      "heavy_atom_formula": {
+        "Br": 1
+      }
+    },
+    {
+      "canonical": "fluoride",
+      "smiles": "[F-]",
+      "synonyms": [
+        "F-",
+        "F⁻",
+        "fluoride ion"
+      ],
+      "heavy_atom_formula": {
+        "F": 1
+      }
+    },
+    {
+      "canonical": "iodide",
+      "smiles": "[I-]",
+      "synonyms": [
+        "I-",
+        "I⁻",
+        "iodide ion"
+      ],
+      "heavy_atom_formula": {
+        "I": 1
+      }
+    },
+    {
+      "canonical": "HCl",
+      "smiles": "Cl",
+      "synonyms": [
+        "hydrogen chloride",
+        "hydrochloric acid"
+      ],
+      "heavy_atom_formula": {
+        "Cl": 1
+      }
+    },
+    {
+      "canonical": "HBr",
+      "smiles": "Br",
+      "synonyms": [
+        "hydrogen bromide",
+        "hydrobromic acid"
+      ],
+      "heavy_atom_formula": {
+        "Br": 1
+      }
+    },
+    {
+      "canonical": "HF",
+      "smiles": "F",
+      "synonyms": [
+        "hydrogen fluoride",
+        "hydrofluoric acid"
+      ],
+      "heavy_atom_formula": {
+        "F": 1
+      }
+    },
+    {
+      "canonical": "HI",
+      "smiles": "I",
+      "synonyms": [
+        "hydrogen iodide"
+      ],
+      "heavy_atom_formula": {
+        "I": 1
+      }
+    },
+    {
+      "canonical": "sulfate",
+      "smiles": "OS(=O)(=O)O",
+      "synonyms": [
+        "SO4 2-",
+        "SO4^2-",
+        "SO4",
+        "SO₄²⁻",
+        "sulphate",
+        "sulfuric acid"
+      ],
+      "heavy_atom_formula": {
+        "O": 4,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "sulfite",
+      "smiles": "OS(=O)O",
+      "synonyms": [
+        "SO3 2-",
+        "SO3^2-",
+        "SO3",
+        "SO₃²⁻",
+        "sulphite",
+        "sulfurous acid"
+      ],
+      "heavy_atom_formula": {
+        "O": 3,
+        "S": 1
+      }
+    },
+    {
+      "canonical": "glutamate",
+      "smiles": "NC(CCC(=O)O)C(=O)O",
+      "synonyms": [
+        "L-glutamate",
+        "glutamic acid",
+        "L-glutamic acid",
+        "Glu"
+      ],
+      "heavy_atom_formula": {
+        "C": 5,
+        "N": 1,
+        "O": 4
+      }
+    },
+    {
+      "canonical": "2-oxoglutarate",
+      "smiles": "O=C(O)CCC(=O)C(=O)O",
+      "synonyms": [
+        "alpha-ketoglutarate",
+        "α-ketoglutarate",
+        "2-ketoglutarate",
+        "2-oxoglutaric acid",
+        "alpha-ketoglutaric acid",
+        "α-KG",
+        "AKG",
+        "2OG",
+        "2-OG",
+        "oxoglutarate"
+      ],
+      "heavy_atom_formula": {
+        "C": 5,
+        "O": 5
+      }
+    },
+    {
+      "canonical": "pyruvate",
+      "smiles": "CC(=O)C(=O)O",
+      "synonyms": [
+        "pyruvic acid"
+      ],
+      "heavy_atom_formula": {
+        "C": 3,
+        "O": 3
+      }
+    },
+    {
+      "canonical": "formate",
+      "smiles": "O=CO",
+      "synonyms": [
+        "formic acid"
+      ],
+      "heavy_atom_formula": {
+        "C": 1,
+        "O": 2
+      }
+    },
+    {
+      "canonical": "acetate",
+      "smiles": "CC(=O)O",
+      "synonyms": [
+        "acetic acid"
+      ],
+      "heavy_atom_formula": {
+        "C": 2,
+        "O": 2
+      }
+    },
+    {
+      "canonical": "H2S",
+      "smiles": "S",
+      "synonyms": [
+        "hydrogen sulfide",
+        "sulfide",
+        "hydrogen sulphide",
+        "H₂S"
+      ],
+      "heavy_atom_formula": {
+        "S": 1
+      }
+    }
+  ]
+}

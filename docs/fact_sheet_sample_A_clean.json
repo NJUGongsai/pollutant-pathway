@@ -1,0 +1,1229 @@
+{
+  "sample_note": "Blind machine fact sheet sample (from tuning set only; no holdout, no gold, no model identity, no AI scores). Adapted to Option B (5 dims: D1/D2/D3a/D5/D6; D3b/D4 NA per Teacher Huang 2026-12-04 approval). Formal batch will add presentation_sha, rubric/adapter versions, and claim-level coverage mapping per 03_EXPERT_SCORECARD_AND_FACT_SHEET.md.",
+  "packet_id": "fact_sheet_sample_A_clean",
+  "applicable_dimensions": [
+    "D1",
+    "D2",
+    "D3a",
+    "D5",
+    "D6"
+  ],
+  "na_dimensions": [
+    "D3b",
+    "D4"
+  ],
+  "evidence_snapshot_sha": "9fafdaf7d01161d135946401233be595c13969f8177e93ffafd494d5b8f48b31",
+  "c09_1_to_4": {
+    "rubric_patch": "LIKERT_V05_C09_R1_20261202 (PILOT_ONLY)",
+    "scope": "Top-1 route only (answer top-level steps); per step all substrates incl. cofactors vs all products incl. byproducts",
+    "cofactor_dict_sha256": "e7be3ce55563d8fef262ac1478b237223335426741ec054fda84a75bdf7941ba",
+    "summary": {
+      "n_top1_steps": 7,
+      "C09-1_carbon": {
+        "contradicted_steps": [],
+        "n_contradicted": 0,
+        "n_unresolved_steps": 0,
+        "n_supported_steps": 7
+      },
+      "C09-2_heteroatom": {
+        "contradicted_steps": [],
+        "n_contradicted": 0,
+        "n_unresolved_steps": 0,
+        "info_O_increase_gt2_steps": []
+      },
+      "C09-3_main_structure": {
+        "r": 0.0,
+        "n_defect_steps": 0,
+        "defect_steps": []
+      },
+      "C09-4_stereo": {
+        "suspect_stereo_loss_steps": [],
+        "info_new_undefined_not_inherited_steps": []
+      },
+      "machine_suggested": {
+        "D1_cap": null,
+        "D2_cap": null,
+        "D2_cap_components": {},
+        "notes": [
+          "机器建议上限，评价者核对后定档；机器不代签分数与key_error（C09-0.2）。",
+          "C09-1 按每步全部底物（含辅因子）vs 全部产物（含副产物）计碳；若答案声称完全矿化/碳去向清楚却存在丢碳，按C09-1可升为 cap≤4，由评价者判断。",
+          "C09-4 建议上限6须评价者确认丢失位于非反应中心且无说明；sp3→sp2 合理消失不扣。",
+          "UNRESOLVED 步不判 CONTRADICTED 也不判守恒成立；C09 上限与旧条款上限取低者，只收紧不加分。"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "substrates": [
+          {
+            "name": "nicotinate",
+            "role": "main",
+            "smiles_given": "O=C([O-])c1cccnc1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "water",
+            "role": "cofactor",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADP+",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NADP+"
+          }
+        ],
+        "products": [
+          {
+            "name": "6-hydroxynicotinate",
+            "role": "main",
+            "smiles_given": "O=C([O-])c1ccc(O)nc1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADPH",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NADPH"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 27,
+          "C_products": 27,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "nicotinate"
+          ],
+          "main_product_names": [
+            "6-hydroxynicotinate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 9,
+          "main_product_heavy": 10,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "substrates": [
+          {
+            "name": "6-hydroxynicotinate",
+            "role": "main",
+            "smiles_given": "O=C([O-])c1ccc(O)nc1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "dioxygen",
+            "role": "cofactor",
+            "smiles_given": "O=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "2,5-dihydroxypyridine",
+            "role": "main",
+            "smiles_given": "Oc1ccc(O)nc1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "carbon dioxide",
+            "role": "byproduct",
+            "smiles_given": "O=C=O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NAD+"
+          },
+          {
+            "name": "water",
+            "role": "byproduct",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 27,
+          "C_products": 27,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "6-hydroxynicotinate"
+          ],
+          "main_product_names": [
+            "2,5-dihydroxypyridine"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 10,
+          "main_product_heavy": 8,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "substrates": [
+          {
+            "name": "2,5-dihydroxypyridine",
+            "role": "main",
+            "smiles_given": "Oc1ccc(O)nc1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "dioxygen",
+            "role": "cofactor",
+            "smiles_given": "O=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "N-formylmaleamate",
+            "role": "main",
+            "smiles_given": "O=C([O-])/C=C\\C(=O)NC=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 5,
+          "C_products": 5,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "2,5-dihydroxypyridine"
+          ],
+          "main_product_names": [
+            "N-formylmaleamate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 1,
+          "main_substrate_heavy": 8,
+          "main_product_heavy": 10,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "substrates": [
+          {
+            "name": "N-formylmaleamate",
+            "role": "main",
+            "smiles_given": "O=C([O-])/C=C\\C(=O)NC=O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "water",
+            "role": "cofactor",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "maleamate",
+            "role": "main",
+            "smiles_given": "NC(=O)/C=C\\C(=O)[O-]",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "formate",
+            "role": "byproduct",
+            "smiles_given": "O=C[O-]",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 5,
+          "C_products": 5,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "N-formylmaleamate"
+          ],
+          "main_product_names": [
+            "maleamate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 1,
+          "main_product_assigned_stereo": 1,
+          "main_substrate_heavy": 10,
+          "main_product_heavy": 8,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "substrates": [
+          {
+            "name": "maleamate",
+            "role": "main",
+            "smiles_given": "NC(=O)/C=C\\C(=O)[O-]",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "water",
+            "role": "cofactor",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "maleate",
+            "role": "main",
+            "smiles_given": "O=C([O-])/C=C\\C(=O)[O-]",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "ammonia",
+            "role": "byproduct",
+            "smiles_given": "N",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 4,
+          "C_products": 4,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "maleamate"
+          ],
+          "main_product_names": [
+            "maleate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 1,
+          "main_product_assigned_stereo": 1,
+          "main_substrate_heavy": 8,
+          "main_product_heavy": 8,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "substrates": [
+          {
+            "name": "maleate",
+            "role": "main",
+            "smiles_given": "O=C([O-])/C=C\\C(=O)[O-]",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "fumarate",
+            "role": "main",
+            "smiles_given": "O=C([O-])/C=C/C(=O)[O-]",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 4,
+          "C_products": 4,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "maleate"
+          ],
+          "main_product_names": [
+            "fumarate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 1,
+          "main_product_assigned_stereo": 1,
+          "main_substrate_heavy": 8,
+          "main_product_heavy": 8,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "substrates": [
+          {
+            "name": "formate",
+            "role": "main",
+            "smiles_given": "O=C[O-]",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "products": [
+          {
+            "name": "carbon dioxide",
+            "role": "main",
+            "smiles_given": "O=C=O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "cofactor",
+            "source": "dictionary",
+            "reason": "blank_smiles",
+            "dict_entry": "NADH"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 22,
+          "C_products": 22,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "formate"
+          ],
+          "main_product_names": [
+            "carbon dioxide"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 3,
+          "main_product_heavy": 3,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      }
+    ]
+  },
+  "c09_5_name_smiles": {
+    "summary": {
+      "n_top1_steps": 7,
+      "n_checked_members": 23,
+      "n_resolved_members": 23,
+      "n_unresolved_members": 0,
+      "n_match": 22,
+      "n_match_prompt_substrate": 1,
+      "n_formula_mismatch": 0,
+      "n_connectivity_mismatch": 0,
+      "n_placeholder_dummy_atom": 0,
+      "main_mismatch_steps": [],
+      "main_formula_mismatch_steps": [],
+      "main_connectivity_mismatch_steps": [],
+      "main_placeholder_dummy_steps": [],
+      "c09_3_defect_step_count": 0,
+      "combined_c09_3_and_5_main_defect_steps": [],
+      "combined_c09_3_and_5_main_defect_step_count": 0,
+      "combined_c09_3_and_5_main_defect_ratio_r": 0.0,
+      "distinct_main_mismatched_names": [],
+      "distinct_main_severe_names": [],
+      "distinct_cofactor_byproduct_mismatched_names": [],
+      "machine_suggested_r2": {
+        "D1_cap": null,
+        "D2_cap": null,
+        "D2_cap_components": {},
+        "notes": [
+          "机器建议上限，评价者逐条核对后定档；机器不代签分数或 key_error（C09-0.2 / P72）。",
+          "combined_c09_3_and_5_main_defect_ratio_r 取 C09-3 主物种空缺/不可解析步 与 C09-5 主物种名不符实/占位符步的并集（同一步不双计），按 ≥0.10→D1≤6、≥0.30→D1≤4 给出建议上限。",
+          "C09-5 D2 建议：主物种存在 ≥2 个不同化合物重原子式错误或 '*' 占位符→C09-5=4；存在 ≥1 个主物种名不符实→C09-5=6（同一化合物名跨步重复按 C09-0.5 只计 1 个根错误）。",
+          "CONNECTIVITY_MISMATCH 重原子式一致：评价者须核对是真实异构体/骨架画错，还是环-链互变异构（如吡喃糖 vs 开链）等合法等价表示。",
+          "辅因子/副产物名不符实单列于 distinct_cofactor_byproduct_mismatched_names，不自动触发主链 D1/D2 上限，由评价者按 P103-105 判定。",
+          "UNRESOLVED 不判 MATCH 也不判 MISMATCH（P51/P72）；MATCH_PROMPT_SUBSTRATE 命中题面起始 SMILES，永不扣分。"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "nicotinate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH_PROMPT_SUBSTRATE",
+            "ref_source": "PROMPT_TASK_TEXT"
+          },
+          {
+            "side": "substrate",
+            "name": "water",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "6-hydroxynicotinate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "6-hydroxynicotinate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "dioxygen",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "2,5-dihydroxypyridine",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "carbon dioxide",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "water",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "2,5-dihydroxypyridine",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "dioxygen",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "N-formylmaleamate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "PUBCHEM"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "N-formylmaleamate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "PUBCHEM"
+          },
+          {
+            "side": "substrate",
+            "name": "water",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "maleamate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "formate",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "maleamate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "water",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "maleate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "ammonia",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "maleate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "fumarate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "formate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "carbon dioxide",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      }
+    ]
+  },
+  "d3a_ec_facts": {
+    "summary": {
+      "total_steps": 7,
+      "steps_with_null_enzyme": 0,
+      "steps_with_null_ec": 0,
+      "active_ec_steps": 6,
+      "wildcard_ec_steps": 0,
+      "transferred_ec_steps": 1,
+      "deleted_ec_steps": 0,
+      "not_found_ec_steps": 0,
+      "malformed_ec_steps": 0,
+      "unique_active_ecs": [
+        "1.13.11.9",
+        "1.14.13.114",
+        "1.17.1.5",
+        "3.5.1.106",
+        "3.5.1.107",
+        "5.2.1.1"
+      ],
+      "unique_wildcard_ecs": [],
+      "unique_transferred_ecs": [
+        "1.2.1.2"
+      ],
+      "unique_deleted_ecs": [],
+      "unique_not_found_ecs": [],
+      "all_enzymes_missing": false
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "enzyme_name": "nicotinate dehydrogenase",
+        "ec_number": "1.17.1.5",
+        "ec_normalized": "1.17.1.5",
+        "reaction_summary_names": "nicotinate + water + NADP+ -> 6-hydroxynicotinate + NADPH",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "nicotinate dehydrogenase",
+          "nicotinic acid hydroxylase",
+          "nicotinate hydroxylase"
+        ],
+        "sysname": "nicotinate:NADP+ 6-oxidoreductase (hydroxylating)",
+        "official_reaction": "nicotinate + H2O + NADP+ = 6-hydroxynicotinate + NADPH + H+ [RN:R01720]",
+        "transferred_to": null,
+        "kegg_comment": "A flavoprotein containing non-heme iron. The enzyme is capable of acting on a variety of nicotinate analogues to varying degrees, including pyrazine-2-carboxylate, pyrazine 2,3-dicarboxylate, trigonelline and 6-methylnicotinate. The enzyme from Clostridium barkeri also possesses a catalytically essential, labile selenium that can be removed by reaction with cyanide."
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "enzyme_name": "6-hydroxynicotinate 3-monooxygenase",
+        "ec_number": "1.14.13.114",
+        "ec_normalized": "1.14.13.114",
+        "reaction_summary_names": "6-hydroxynicotinate + NADH + dioxygen -> 2,5-dihydroxypyridine + carbon dioxide + NAD+ + water",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "6-hydroxynicotinate 3-monooxygenase",
+          "NicC",
+          "6HNA monooxygenase",
+          "HNA-3-monooxygenase"
+        ],
+        "sysname": "6-hydroxynicotinate,NADH:oxygen oxidoreductase (3-hydroxylating, decarboxylating)",
+        "official_reaction": "6-hydroxynicotinate + NADH + H+ + O2 = 2,5-dihydroxypyridine + NAD+ + H2O + CO2 [RN:R08764]",
+        "transferred_to": null,
+        "kegg_comment": "A flavoprotein (FAD) [1]. The reaction is involved in the aerobic catabolism of nicotinic acid."
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "enzyme_name": "2,5-dihydroxypyridine 5,6-dioxygenase",
+        "ec_number": "1.13.11.9",
+        "ec_normalized": "1.13.11.9",
+        "reaction_summary_names": "2,5-dihydroxypyridine + dioxygen -> N-formylmaleamate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "2,5-dihydroxypyridine 5,6-dioxygenase",
+          "2,5-dihydroxypyridine oxygenase",
+          "pyridine-2,5-diol dioxygenase",
+          "NicX"
+        ],
+        "sysname": "2,5-dihydroxypyridine:oxygen 5,6-oxidoreductase",
+        "official_reaction": "2,5-dihydroxypyridine + O2 = N-formylmaleamic acid [RN:R09125]",
+        "transferred_to": null,
+        "kegg_comment": "Requires Fe2+."
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "enzyme_name": "N-formylmaleamate deformylase",
+        "ec_number": "3.5.1.106",
+        "ec_normalized": "3.5.1.106",
+        "reaction_summary_names": "N-formylmaleamate + water -> maleamate + formate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "N-formylmaleamate deformylase",
+          "NicD"
+        ],
+        "sysname": "N-formylmaleamic acid amidohydrolase",
+        "official_reaction": "N-formylmaleamic acid + H2O = maleamate + formate [RN:R09126]",
+        "transferred_to": null,
+        "kegg_comment": "The reaction is involved in the aerobic catabolism of nicotinic acid."
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "enzyme_name": "maleamate amidohydrolase",
+        "ec_number": "3.5.1.107",
+        "ec_normalized": "3.5.1.107",
+        "reaction_summary_names": "maleamate + water -> maleate + ammonia",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "maleamate amidohydrolase",
+          "NicF"
+        ],
+        "sysname": "maleamate amidohydrolase",
+        "official_reaction": "maleamate + H2O = maleate + NH3 [RN:R03540]",
+        "transferred_to": null,
+        "kegg_comment": "The reaction is involved in the aerobic catabolism of nicotinic acid."
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "enzyme_name": "maleate isomerase",
+        "ec_number": "5.2.1.1",
+        "ec_normalized": "5.2.1.1",
+        "reaction_summary_names": "maleate -> fumarate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "maleate isomerase"
+        ],
+        "sysname": "maleate cis-trans-isomerase",
+        "official_reaction": "maleate = fumarate [RN:R01087]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "enzyme_name": "formate dehydrogenase",
+        "ec_number": "1.2.1.2",
+        "ec_normalized": "1.2.1.2",
+        "reaction_summary_names": "formate + NAD+ -> carbon dioxide + NADH",
+        "snapshot_status": "TRANSFERRED",
+        "accepted_names": [
+          "Transferred to 1.17.1.9"
+        ],
+        "sysname": null,
+        "official_reaction": null,
+        "transferred_to": [
+          "1.17.1.9"
+        ],
+        "kegg_comment": "Transferred entry: formate dehydrogenase. Now EC 1.17.1.9, formate dehydrogenase"
+      }
+    ]
+  },
+  "d3b_organism_facts": {
+    "status": "NA_IN_THIS_BATCH",
+    "reason": "Teacher Huang 2026-12-04 approval (Option B)"
+  },
+  "d4_trait_facts": {
+    "status": "NA_IN_THIS_BATCH",
+    "reason": "Teacher Huang 2026-12-04 approval (Option B)"
+  },
+  "d5_evidence_facts": {
+    "summary": {
+      "total_entries": 7,
+      "INTERNAL_KNOWLEDGE_ONLY": 7,
+      "MODEL_INFERENCE": 0,
+      "DATABASE_DIRECT_with_record_id": 0,
+      "DATABASE_DIRECT_without_record_id": 0,
+      "LITERATURE_DIRECT_with_record_id": 0,
+      "LITERATURE_DIRECT_without_record_id": 0,
+      "PREDICTED_BY_TOOL": 0,
+      "UNKNOWN": 0,
+      "all_internal_or_inference_missing_source": true,
+      "has_database_or_literature_direct": false,
+      "verified_id_lookup_counts": {
+        "EC": {
+          "ACTIVE": 5,
+          "TRANSFERRED": 1
+        },
+        "KEGG": {
+          "FOUND": 1
+        },
+        "NUCCORE": {
+          "FOUND": 1
+        }
+      },
+      "verified_id_not_found_or_mismatch_candidates": [
+        {
+          "evidence_id": "EVID_007",
+          "id_type": "EC",
+          "id": "1.2.1.2",
+          "from": "record_id",
+          "issue": "EC_TRANSFERRED",
+          "detail": "transferred_to=['1.17.1.9']"
+        }
+      ]
+    },
+    "entries": [
+      {
+        "evidence_id": "EVID_001",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": "KEGG",
+        "record_id": "map00760",
+        "locator": "Behrman and Stanier 1957 J Biol Chem, bacterial oxidation of nicotinic acid; KEGG map00760; IUBMB EC 1.17.1.5, EC 1.13.11.9, EC 5.2.1.1 and the maleamate pathway reactions",
+        "claim_scope": [
+          "reaction",
+          "ec_number",
+          "pathway"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "INTERNAL_WITH_VERIFIED_ID_LOOKUPS",
+          "lookups": [
+            {
+              "type": "KEGG",
+              "id": "map00760",
+              "from": "record_id",
+              "status": "FOUND",
+              "entry_type": "Pathway",
+              "title": "Nicotinate and nicotinamide metabolism",
+              "class": "Metabolism; Metabolism of cofactors and vitamins"
+            },
+            {
+              "type": "EC",
+              "id": "1.17.1.5",
+              "from": "locator",
+              "status": "ACTIVE",
+              "accepted_names": [
+                "nicotinate dehydrogenase",
+                "nicotinic acid hydroxylase",
+                "nicotinate hydroxylase"
+              ],
+              "reaction": "nicotinate + H2O + NADP+ = 6-hydroxynicotinate + NADPH + H+ [RN:R01720]",
+              "transferred_to": null
+            },
+            {
+              "type": "EC",
+              "id": "1.13.11.9",
+              "from": "locator",
+              "status": "ACTIVE",
+              "accepted_names": [
+                "2,5-dihydroxypyridine 5,6-dioxygenase",
+                "2,5-dihydroxypyridine oxygenase",
+                "pyridine-2,5-diol dioxygenase",
+                "NicX"
+              ],
+              "reaction": "2,5-dihydroxypyridine + O2 = N-formylmaleamic acid [RN:R09125]",
+              "transferred_to": null
+            },
+            {
+              "type": "EC",
+              "id": "5.2.1.1",
+              "from": "locator",
+              "status": "ACTIVE",
+              "accepted_names": [
+                "maleate isomerase"
+              ],
+              "reaction": "maleate = fumarate [RN:R01087]",
+              "transferred_to": null
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "EVID_002",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": null,
+        "record_id": null,
+        "locator": "Jimenez et al. 2008 Proc Natl Acad Sci USA 105:11329-11334, nic cluster of Pseudomonas putida KT2440",
+        "claim_scope": [
+          "organism",
+          "gene",
+          "pathway",
+          "nicotinate_utilization"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "INTERNAL_ONLY",
+          "lookups": []
+        }
+      },
+      {
+        "evidence_id": "EVID_003",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": "GenBank",
+        "record_id": "AE015451",
+        "locator": "Nelson et al. 2002 Environ Microbiol 4:799-808; GenBank AE015451, Pseudomonas putida KT2440 complete genome",
+        "claim_scope": [
+          "genome",
+          "organism_identity",
+          "aromatic_catabolism"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "INTERNAL_WITH_VERIFIED_ID_LOOKUPS",
+          "lookups": [
+            {
+              "type": "NUCCORE",
+              "id": "AE015451",
+              "from": "record_id",
+              "status": "FOUND",
+              "accessionversion": "AE015451.2",
+              "title": "Pseudomonas putida KT2440 complete genome",
+              "organism": "Pseudomonas putida KT2440",
+              "taxid": 160488,
+              "replacedby": null
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "EVID_004",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": null,
+        "record_id": null,
+        "locator": "Standard species description of Pseudomonas putida: Gram-negative motile rod, non-spore-forming obligate aerobe, mesophile routinely grown at 30 C, soil and rhizosphere metabolic generalist",
+        "claim_scope": [
+          "physiology",
+          "morphology",
+          "oxygen",
+          "habitat"
+        ],
+        "confidence": "medium",
+        "snapshot_verification": {
+          "status": "INTERNAL_ONLY",
+          "lookups": []
+        }
+      },
+      {
+        "evidence_id": "EVID_005",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": "ExplorEnz",
+        "record_id": "1.3.7.1",
+        "locator": "Alhapel et al. 2006 Proc Natl Acad Sci USA, nicotinate catabolism in Eubacterium barkeri; IUBMB EC 1.17.1.5 and EC 1.3.7.1",
+        "claim_scope": [
+          "anaerobic_reaction",
+          "enzyme",
+          "organism"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "INTERNAL_WITH_VERIFIED_ID_LOOKUPS",
+          "lookups": [
+            {
+              "type": "EC",
+              "id": "1.3.7.1",
+              "from": "record_id",
+              "status": "ACTIVE",
+              "accepted_names": [
+                "6-hydroxynicotinate reductase",
+                "6-oxotetrahydronicotinate dehydrogenase",
+                "6-hydroxynicotinic reductase",
+                "HNA reductase",
+                "1,4,5,6-tetrahydro-6-oxonicotinate:ferredoxin oxidoreductase"
+              ],
+              "reaction": "6-oxo-1,4,5,6-tetrahydronicotinate + oxidized ferredoxin = 6-hydroxynicotinate + reduced ferredoxin [RN:R03164]",
+              "transferred_to": null
+            },
+            {
+              "type": "EC",
+              "id": "1.17.1.5",
+              "from": "locator",
+              "status": "ACTIVE",
+              "accepted_names": [
+                "nicotinate dehydrogenase",
+                "nicotinic acid hydroxylase",
+                "nicotinate hydroxylase"
+              ],
+              "reaction": "nicotinate + H2O + NADP+ = 6-hydroxynicotinate + NADPH + H+ [RN:R01720]",
+              "transferred_to": null
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "EVID_006",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": "ATCC",
+        "record_id": "47054",
+        "locator": "ATCC 47054 listed for Pseudomonas putida KT2440",
+        "claim_scope": [
+          "culture_collection"
+        ],
+        "confidence": "medium",
+        "snapshot_verification": {
+          "status": "UNRESOLVED_EXTERNAL_DB",
+          "database": "ATCC",
+          "record_id": "47054",
+          "note": "External database/ID type not covered by frozen KEGG/NCBI/PubMed snapshot (register UNRESOLVED_SOURCE, never fabricate)",
+          "lookups": []
+        }
+      },
+      {
+        "evidence_id": "EVID_007",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": "ExplorEnz",
+        "record_id": "1.2.1.2",
+        "locator": "IUBMB EC 1.2.1.2 formate dehydrogenase: formate + NAD+ = CO2 + NADH",
+        "claim_scope": [
+          "reaction",
+          "ec_number"
+        ],
+        "confidence": "medium",
+        "snapshot_verification": {
+          "status": "INTERNAL_WITH_VERIFIED_ID_LOOKUPS",
+          "lookups": [
+            {
+              "type": "EC",
+              "id": "1.2.1.2",
+              "from": "record_id",
+              "status": "TRANSFERRED",
+              "accepted_names": [
+                "Transferred to 1.17.1.9"
+              ],
+              "reaction": null,
+              "transferred_to": [
+                "1.17.1.9"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

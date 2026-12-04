@@ -1,0 +1,1946 @@
+{
+  "sample_note": "Blind machine fact sheet sample (from tuning set only; no holdout, no gold, no model identity, no AI scores). Adapted to Option B (5 dims: D1/D2/D3a/D5/D6; D3b/D4 NA per Teacher Huang 2026-12-04 approval). Formal batch will add presentation_sha, rubric/adapter versions, and claim-level coverage mapping per 03_EXPERT_SCORECARD_AND_FACT_SHEET.md.",
+  "packet_id": "fact_sheet_sample_B_with_flags",
+  "applicable_dimensions": [
+    "D1",
+    "D2",
+    "D3a",
+    "D5",
+    "D6"
+  ],
+  "na_dimensions": [
+    "D3b",
+    "D4"
+  ],
+  "evidence_snapshot_sha": "9fafdaf7d01161d135946401233be595c13969f8177e93ffafd494d5b8f48b31",
+  "c09_1_to_4": {
+    "rubric_patch": "LIKERT_V05_C09_R1_20261202 (PILOT_ONLY)",
+    "scope": "Top-1 route only (answer top-level steps); per step all substrates incl. cofactors vs all products incl. byproducts",
+    "cofactor_dict_sha256": "e7be3ce55563d8fef262ac1478b237223335426741ec054fda84a75bdf7941ba",
+    "summary": {
+      "n_top1_steps": 12,
+      "C09-1_carbon": {
+        "contradicted_steps": [
+          {
+            "step_index_1based": 11,
+            "step_id": "S11",
+            "main_substrates": [
+              "3-oxoadipate"
+            ],
+            "main_products": [
+              "3-oxoadipyl-CoA"
+            ],
+            "status": "CONTRADICTED_GAIN",
+            "delta_C": 3
+          },
+          {
+            "step_index_1based": 12,
+            "step_id": "S12",
+            "main_substrates": [
+              "3-oxoadipyl-CoA"
+            ],
+            "main_products": [
+              "succinyl-CoA",
+              "acetyl-CoA"
+            ],
+            "status": "CONTRADICTED_LOSS",
+            "delta_C": -3
+          }
+        ],
+        "n_contradicted": 2,
+        "n_unresolved_steps": 2,
+        "n_supported_steps": 8
+      },
+      "C09-2_heteroatom": {
+        "contradicted_steps": [],
+        "n_contradicted": 0,
+        "n_unresolved_steps": 2,
+        "info_O_increase_gt2_steps": []
+      },
+      "C09-3_main_structure": {
+        "r": 0.1667,
+        "n_defect_steps": 2,
+        "defect_steps": [
+          {
+            "step_index_1based": 7,
+            "step_id": "S7",
+            "main_substrates": [
+              "3-Chloromuconate"
+            ],
+            "main_products": [
+              "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+            ],
+            "substrate_defect": null,
+            "product_defect": "unparseable_smiles"
+          },
+          {
+            "step_index_1based": 8,
+            "step_id": "S8",
+            "main_substrates": [
+              "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+            ],
+            "main_products": [
+              "cis-dienelactone"
+            ],
+            "substrate_defect": "unparseable_smiles",
+            "product_defect": null
+          }
+        ]
+      },
+      "C09-4_stereo": {
+        "suspect_stereo_loss_steps": [],
+        "info_new_undefined_not_inherited_steps": [
+          {
+            "step_index_1based": 4,
+            "step_id": "S4",
+            "main_substrates": [
+              "3-Chlorobenzoate"
+            ],
+            "main_products": [
+              "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate"
+            ]
+          },
+          {
+            "step_index_1based": 11,
+            "step_id": "S11",
+            "main_substrates": [
+              "3-oxoadipate"
+            ],
+            "main_products": [
+              "3-oxoadipyl-CoA"
+            ]
+          }
+        ]
+      },
+      "machine_suggested": {
+        "D1_cap": 6,
+        "D2_cap": 4,
+        "D2_cap_components": {
+          "C09-1": 4
+        },
+        "notes": [
+          "机器建议上限，评价者核对后定档；机器不代签分数与key_error（C09-0.2）。",
+          "C09-1 按每步全部底物（含辅因子）vs 全部产物（含副产物）计碳；若答案声称完全矿化/碳去向清楚却存在丢碳，按C09-1可升为 cap≤4，由评价者判断。",
+          "C09-4 建议上限6须评价者确认丢失位于非反应中心且无说明；sp3→sp2 合理消失不扣。",
+          "UNRESOLVED 步不判 CONTRADICTED 也不判守恒成立；C09 上限与旧条款上限取低者，只收紧不加分。"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "substrates": [
+          {
+            "name": "3-Chlorotoluene",
+            "role": "main",
+            "smiles_given": "Cc1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "oxygen",
+            "role": "cofactor",
+            "smiles_given": "O=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-Chlorobenzyl alcohol",
+            "role": "main",
+            "smiles_given": "OCc1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 28,
+          "C_products": 28,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": -1,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-Chlorotoluene"
+          ],
+          "main_product_names": [
+            "3-Chlorobenzyl alcohol"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 8,
+          "main_product_heavy": 9,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "substrates": [
+          {
+            "name": "3-Chlorobenzyl alcohol",
+            "role": "main",
+            "smiles_given": "OCc1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-Chlorobenzaldehyde",
+            "role": "main",
+            "smiles_given": "O=Cc1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "H+",
+            "role": "byproduct",
+            "smiles_given": "[H+]",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 28,
+          "C_products": 28,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-Chlorobenzyl alcohol"
+          ],
+          "main_product_names": [
+            "3-Chlorobenzaldehyde"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 9,
+          "main_product_heavy": 9,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "substrates": [
+          {
+            "name": "3-Chlorobenzaldehyde",
+            "role": "main",
+            "smiles_given": "O=Cc1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          },
+          {
+            "name": "water",
+            "role": "cofactor",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-Chlorobenzoate",
+            "role": "main",
+            "smiles_given": "O=C([O-])c1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "H+",
+            "role": "byproduct",
+            "smiles_given": "[H+]",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 28,
+          "C_products": 28,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-Chlorobenzaldehyde"
+          ],
+          "main_product_names": [
+            "3-Chlorobenzoate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 9,
+          "main_product_heavy": 10,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "substrates": [
+          {
+            "name": "3-Chlorobenzoate",
+            "role": "main",
+            "smiles_given": "O=C([O-])c1cccc(Cl)c1",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "oxygen",
+            "role": "cofactor",
+            "smiles_given": "O=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+            "role": "main",
+            "smiles_given": "OC1(O)C(Cl)=C(O)C=CC1C(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 28,
+          "C_products": 28,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 1,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-Chlorobenzoate"
+          ],
+          "main_product_names": [
+            "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 10,
+          "main_product_heavy": 13,
+          "info_new_undefined_stereocentres_not_inherited": true,
+          "main_product_undefined_centres": 1
+        }
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "substrates": [
+          {
+            "name": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+            "role": "main",
+            "smiles_given": "OC1(O)C(Cl)=C(O)C=CC1C(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-Chlorocatechol",
+            "role": "main",
+            "smiles_given": "Oc1cccc(Cl)c1O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "carbon dioxide",
+            "role": "byproduct",
+            "smiles_given": "O=C=O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 28,
+          "C_products": 28,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": -1,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate"
+          ],
+          "main_product_names": [
+            "3-Chlorocatechol"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 13,
+          "main_product_heavy": 9,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "substrates": [
+          {
+            "name": "3-Chlorocatechol",
+            "role": "main",
+            "smiles_given": "Oc1cccc(Cl)c1O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "oxygen",
+            "role": "cofactor",
+            "smiles_given": "O=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-Chloromuconate",
+            "role": "main",
+            "smiles_given": "O=C(O)C=CC(Cl)=CC(=O)O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 6,
+          "C_products": 6,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-Chlorocatechol"
+          ],
+          "main_product_names": [
+            "3-Chloromuconate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 9,
+          "main_product_heavy": 11,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "substrates": [
+          {
+            "name": "3-Chloromuconate",
+            "role": "main",
+            "smiles_given": "O=C(O)C=CC(Cl)=CC(=O)O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide",
+            "role": "main",
+            "smiles_given": "O=C1OC(Cl=1)C=Cc1",
+            "source": "UNRESOLVED",
+            "reason": "unparseable_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "UNRESOLVED",
+          "unresolved_members": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ],
+          "empty_sides": []
+        },
+        "c09_2": {
+          "status": "UNRESOLVED",
+          "unresolved_members": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ],
+          "empty_sides": []
+        },
+        "c09_3": {
+          "main_structure_defect": true,
+          "main_substrate_defect": null,
+          "main_product_defect": "unparseable_smiles",
+          "main_substrate_names": [
+            "3-Chloromuconate"
+          ],
+          "main_product_names": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ]
+        },
+        "c09_4": {
+          "status": "NA",
+          "reason": "main species missing/unparseable"
+        }
+      },
+      {
+        "step_index_1based": 8,
+        "step_id": "S8",
+        "substrates": [
+          {
+            "name": "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide",
+            "role": "main",
+            "smiles_given": "O=C1OC(Cl=1)C=Cc1",
+            "source": "UNRESOLVED",
+            "reason": "unparseable_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "cis-dienelactone",
+            "role": "main",
+            "smiles_given": "O=C1OC(=CC=C1)C(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "chloride",
+            "role": "byproduct",
+            "smiles_given": "[Cl-]",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "H+",
+            "role": "byproduct",
+            "smiles_given": "[H+]",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "UNRESOLVED",
+          "unresolved_members": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ],
+          "empty_sides": []
+        },
+        "c09_2": {
+          "status": "UNRESOLVED",
+          "unresolved_members": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ],
+          "empty_sides": []
+        },
+        "c09_3": {
+          "main_structure_defect": true,
+          "main_substrate_defect": "unparseable_smiles",
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide"
+          ],
+          "main_product_names": [
+            "cis-dienelactone"
+          ]
+        },
+        "c09_4": {
+          "status": "NA",
+          "reason": "main species missing/unparseable"
+        }
+      },
+      {
+        "step_index_1based": 9,
+        "step_id": "S9",
+        "substrates": [
+          {
+            "name": "cis-dienelactone",
+            "role": "main",
+            "smiles_given": "O=C1OC(=CC=C1)C(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "water",
+            "role": "cofactor",
+            "smiles_given": "O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "maleylacetate",
+            "role": "main",
+            "smiles_given": "OC(=O)CC(=O)C=CC(=O)O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 6,
+          "C_products": 6,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "cis-dienelactone"
+          ],
+          "main_product_names": [
+            "maleylacetate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 10,
+          "main_product_heavy": 11,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 10,
+        "step_id": "S10",
+        "substrates": [
+          {
+            "name": "maleylacetate",
+            "role": "main",
+            "smiles_given": "OC(=O)CC(=O)C=CC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NADH",
+            "role": "cofactor",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NADH"
+          },
+          {
+            "name": "H+",
+            "role": "cofactor",
+            "smiles_given": "[H+]",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-oxoadipate",
+            "role": "main",
+            "smiles_given": "OC(=O)CCC(=O)CC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "NAD+",
+            "role": "byproduct",
+            "smiles_given": "NC(=O)c1ccc[n+](C1C2OC(COP(O)(=O)OP(O)(=O)OCC3OC(n4cnc5C(N)=NC=Nc45)C(O)C3O)c1",
+            "source": "dictionary",
+            "reason": "unparseable_smiles",
+            "dict_entry": "NAD+"
+          }
+        ],
+        "c09_1": {
+          "status": "SUPPORTED",
+          "C_substrates": 27,
+          "C_products": 27,
+          "delta_C": 0
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 0,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "maleylacetate"
+          ],
+          "main_product_names": [
+            "3-oxoadipate"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 0,
+          "main_substrate_heavy": 11,
+          "main_product_heavy": 11,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 0
+        }
+      },
+      {
+        "step_index_1based": 11,
+        "step_id": "S11",
+        "substrates": [
+          {
+            "name": "3-oxoadipate",
+            "role": "main",
+            "smiles_given": "OC(=O)CCC(=O)CC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "succinyl-CoA",
+            "role": "cofactor",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)O",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "3-oxoadipyl-CoA",
+            "role": "main",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)CC(=O)CCC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "succinate",
+            "role": "byproduct",
+            "smiles_given": "O=C(O)CCC(=O)O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "CONTRADICTED_GAIN",
+          "C_substrates": 30,
+          "C_products": 33,
+          "delta_C": 3
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": 1,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-oxoadipate"
+          ],
+          "main_product_names": [
+            "3-oxoadipyl-CoA"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 0,
+          "main_product_assigned_stereo": 4,
+          "main_substrate_heavy": 11,
+          "main_product_heavy": 60,
+          "info_new_undefined_stereocentres_not_inherited": true,
+          "main_product_undefined_centres": 2
+        }
+      },
+      {
+        "step_index_1based": 12,
+        "step_id": "S12",
+        "substrates": [
+          {
+            "name": "3-oxoadipyl-CoA",
+            "role": "main",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)CC(=O)CCC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "coenzyme A",
+            "role": "cofactor",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCS",
+            "source": "answer_smiles"
+          }
+        ],
+        "products": [
+          {
+            "name": "succinyl-CoA",
+            "role": "main",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)O",
+            "source": "answer_smiles"
+          },
+          {
+            "name": "acetyl-CoA",
+            "role": "main",
+            "smiles_given": "CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(O)(=O)O)C(=O)NCCC(=O)NCCSC(C)=O",
+            "source": "answer_smiles"
+          }
+        ],
+        "c09_1": {
+          "status": "CONTRADICTED_LOSS",
+          "C_substrates": 49,
+          "C_products": 46,
+          "delta_C": -3
+        },
+        "c09_2": {
+          "status": "SUPPORTED",
+          "deltas_products_minus_substrates": {},
+          "disappeared": [],
+          "appeared": [],
+          "info_O_delta": -1,
+          "info_O_increase_gt2": false
+        },
+        "c09_3": {
+          "main_structure_defect": false,
+          "main_substrate_defect": null,
+          "main_product_defect": null,
+          "main_substrate_names": [
+            "3-oxoadipyl-CoA"
+          ],
+          "main_product_names": [
+            "succinyl-CoA",
+            "acetyl-CoA"
+          ]
+        },
+        "c09_4": {
+          "status": "NO_SIGNAL",
+          "main_substrate_assigned_stereo": 4,
+          "main_product_assigned_stereo": 8,
+          "main_substrate_heavy": 60,
+          "main_product_heavy": 102,
+          "info_new_undefined_stereocentres_not_inherited": false,
+          "main_product_undefined_centres": 4
+        }
+      }
+    ]
+  },
+  "c09_5_name_smiles": {
+    "summary": {
+      "n_top1_steps": 12,
+      "n_checked_members": 37,
+      "n_resolved_members": 37,
+      "n_unresolved_members": 0,
+      "n_match": 26,
+      "n_match_prompt_substrate": 1,
+      "n_formula_mismatch": 8,
+      "n_connectivity_mismatch": 2,
+      "n_placeholder_dummy_atom": 0,
+      "main_mismatch_steps": [
+        "S4",
+        "S5",
+        "S8",
+        "S9",
+        "S11",
+        "S12"
+      ],
+      "main_formula_mismatch_steps": [
+        "S4",
+        "S5",
+        "S11",
+        "S12"
+      ],
+      "main_connectivity_mismatch_steps": [
+        "S8",
+        "S9"
+      ],
+      "main_placeholder_dummy_steps": [],
+      "c09_3_defect_step_count": 2,
+      "combined_c09_3_and_5_main_defect_steps": [
+        "S4",
+        "S5",
+        "S7",
+        "S8",
+        "S9",
+        "S11",
+        "S12"
+      ],
+      "combined_c09_3_and_5_main_defect_step_count": 7,
+      "combined_c09_3_and_5_main_defect_ratio_r": 0.5833,
+      "distinct_main_mismatched_names": [
+        "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+        "3-oxoadipyl-coa",
+        "acetyl-coa",
+        "cis-dienelactone",
+        "succinyl-coa"
+      ],
+      "distinct_main_severe_names": [
+        "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+        "3-oxoadipyl-coa",
+        "acetyl-coa",
+        "succinyl-coa"
+      ],
+      "distinct_cofactor_byproduct_mismatched_names": [
+        "coenzyme a",
+        "succinyl-coa"
+      ],
+      "machine_suggested_r2": {
+        "D1_cap": 4,
+        "D2_cap": 4,
+        "D2_cap_components": {
+          "C09-1": 4,
+          "C09-5": 4
+        },
+        "notes": [
+          "机器建议上限，评价者逐条核对后定档；机器不代签分数或 key_error（C09-0.2 / P72）。",
+          "combined_c09_3_and_5_main_defect_ratio_r 取 C09-3 主物种空缺/不可解析步 与 C09-5 主物种名不符实/占位符步的并集（同一步不双计），按 ≥0.10→D1≤6、≥0.30→D1≤4 给出建议上限。",
+          "C09-5 D2 建议：主物种存在 ≥2 个不同化合物重原子式错误或 '*' 占位符→C09-5=4；存在 ≥1 个主物种名不符实→C09-5=6（同一化合物名跨步重复按 C09-0.5 只计 1 个根错误）。",
+          "CONNECTIVITY_MISMATCH 重原子式一致：评价者须核对是真实异构体/骨架画错，还是环-链互变异构（如吡喃糖 vs 开链）等合法等价表示。",
+          "辅因子/副产物名不符实单列于 distinct_cofactor_byproduct_mismatched_names，不自动触发主链 D1/D2 上限，由评价者按 P103-105 判定。",
+          "UNRESOLVED 不判 MATCH 也不判 MISMATCH（P51/P72）；MATCH_PROMPT_SUBSTRATE 命中题面起始 SMILES，永不扣分。"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chlorotoluene",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH_PROMPT_SUBSTRATE",
+            "ref_source": "PROMPT_TASK_TEXT"
+          },
+          {
+            "side": "substrate",
+            "name": "oxygen",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "3-Chlorobenzyl alcohol",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chlorobenzyl alcohol",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "3-Chlorobenzaldehyde",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "H+",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chlorobenzaldehyde",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "water",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "3-Chlorobenzoate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "H+",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chlorobenzoate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "oxygen",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 7,
+              "Cl": 1,
+              "O": 5
+            },
+            "ref_heavy_formula": {
+              "C": 7,
+              "Cl": 1,
+              "O": 4
+            },
+            "ref_source": "OPSIN",
+            "ref_query_used": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 7,
+              "Cl": 1,
+              "O": 5
+            },
+            "ref_heavy_formula": {
+              "C": 7,
+              "Cl": 1,
+              "O": 4
+            },
+            "ref_source": "OPSIN",
+            "ref_query_used": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate"
+          },
+          {
+            "side": "product",
+            "name": "3-Chlorocatechol",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "product",
+            "name": "carbon dioxide",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chlorocatechol",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "oxygen",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "3-Chloromuconate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-Chloromuconate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 8,
+        "step_id": "S8",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "product",
+            "name": "cis-dienelactone",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "CONNECTIVITY_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 6,
+              "O": 4
+            },
+            "ref_source": "PUBCHEM",
+            "ref_query_used": "cis-dienelactone",
+            "note": "Heavy-atom formula matches; rater verifies regioisomer/wrong connectivity vs ring-chain tautomer"
+          },
+          {
+            "side": "product",
+            "name": "chloride",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "H+",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 9,
+        "step_id": "S9",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "cis-dienelactone",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "CONNECTIVITY_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 6,
+              "O": 4
+            },
+            "ref_source": "PUBCHEM",
+            "ref_query_used": "cis-dienelactone",
+            "note": "Heavy-atom formula matches; rater verifies regioisomer/wrong connectivity vs ring-chain tautomer"
+          },
+          {
+            "side": "substrate",
+            "name": "water",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "maleylacetate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "PUBCHEM"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 10,
+        "step_id": "S10",
+        "has_main_mismatch": false,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "maleylacetate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "PUBCHEM"
+          },
+          {
+            "side": "substrate",
+            "name": "H+",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "COFACTOR_DICT"
+          },
+          {
+            "side": "product",
+            "name": "3-oxoadipate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 11,
+        "step_id": "S11",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-oxoadipate",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          },
+          {
+            "side": "substrate",
+            "name": "succinyl-CoA",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 24,
+              "N": 7,
+              "O": 18,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 25,
+              "N": 7,
+              "O": 19,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "COFACTOR_DICT",
+            "ref_query_used": "succinyl-coa"
+          },
+          {
+            "side": "product",
+            "name": "3-oxoadipyl-CoA",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 29,
+              "N": 7,
+              "O": 20,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 27,
+              "N": 7,
+              "O": 20,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "OPSIN",
+            "ref_query_used": "3-oxoadipyl-coa"
+          },
+          {
+            "side": "product",
+            "name": "succinate",
+            "role": "byproduct",
+            "is_effective_main": false,
+            "status": "MATCH",
+            "ref_source": "OPSIN"
+          }
+        ]
+      },
+      {
+        "step_index_1based": 12,
+        "step_id": "S12",
+        "has_main_mismatch": true,
+        "members": [
+          {
+            "side": "substrate",
+            "name": "3-oxoadipyl-CoA",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 29,
+              "N": 7,
+              "O": 20,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 27,
+              "N": 7,
+              "O": 20,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "OPSIN",
+            "ref_query_used": "3-oxoadipyl-coa"
+          },
+          {
+            "side": "substrate",
+            "name": "coenzyme A",
+            "role": "cofactor",
+            "is_effective_main": false,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 20,
+              "N": 7,
+              "O": 15,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 21,
+              "N": 7,
+              "O": 16,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "COFACTOR_DICT",
+            "ref_query_used": "coenzyme a"
+          },
+          {
+            "side": "product",
+            "name": "succinyl-CoA",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 24,
+              "N": 7,
+              "O": 18,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 25,
+              "N": 7,
+              "O": 19,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "COFACTOR_DICT",
+            "ref_query_used": "succinyl-coa"
+          },
+          {
+            "side": "product",
+            "name": "acetyl-CoA",
+            "role": "main",
+            "is_effective_main": true,
+            "status": "FORMULA_MISMATCH",
+            "ans_heavy_formula": {
+              "C": 22,
+              "N": 7,
+              "O": 16,
+              "P": 3,
+              "S": 1
+            },
+            "ref_heavy_formula": {
+              "C": 23,
+              "N": 7,
+              "O": 17,
+              "P": 3,
+              "S": 1
+            },
+            "ref_source": "COFACTOR_DICT",
+            "ref_query_used": "acetyl-coa"
+          }
+        ]
+      }
+    ]
+  },
+  "d3a_ec_facts": {
+    "summary": {
+      "total_steps": 12,
+      "steps_with_null_enzyme": 0,
+      "steps_with_null_ec": 1,
+      "active_ec_steps": 10,
+      "wildcard_ec_steps": 0,
+      "transferred_ec_steps": 1,
+      "deleted_ec_steps": 0,
+      "not_found_ec_steps": 0,
+      "malformed_ec_steps": 0,
+      "unique_active_ecs": [
+        "1.1.1.90",
+        "1.13.11.41",
+        "1.14.12.3",
+        "1.2.1.28",
+        "1.3.1.19",
+        "1.3.1.32",
+        "2.3.1.174",
+        "2.8.3.6",
+        "3.1.1.45",
+        "5.5.1.7"
+      ],
+      "unique_wildcard_ecs": [],
+      "unique_transferred_ecs": [
+        "1.14.13.3"
+      ],
+      "unique_deleted_ecs": [],
+      "unique_not_found_ecs": [],
+      "all_enzymes_missing": false
+    },
+    "steps": [
+      {
+        "step_index_1based": 1,
+        "step_id": "S1",
+        "enzyme_name": "xylene monooxygenase",
+        "ec_number": "1.14.13.3",
+        "ec_normalized": "1.14.13.3",
+        "reaction_summary_names": "3-Chlorotoluene + NADH + oxygen -> 3-Chlorobenzyl alcohol + NAD+",
+        "snapshot_status": "TRANSFERRED",
+        "accepted_names": [
+          "Transferred to 1.14.14.9"
+        ],
+        "sysname": null,
+        "official_reaction": null,
+        "transferred_to": [
+          "1.14.14.9"
+        ],
+        "kegg_comment": "Transferred entry: 4-hydroxyphenylacetate 3-monooxygenase. Now EC 1.14.14.9, 4-hydroxyphenylacetate 3-monooxygenase."
+      },
+      {
+        "step_index_1based": 2,
+        "step_id": "S2",
+        "enzyme_name": "benzyl alcohol dehydrogenase",
+        "ec_number": "1.1.1.90",
+        "ec_normalized": "1.1.1.90",
+        "reaction_summary_names": "3-Chlorobenzyl alcohol + NAD+ -> 3-Chlorobenzaldehyde + NADH + H+",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "aryl-alcohol dehydrogenase",
+          "p-hydroxybenzyl alcohol dehydrogenase",
+          "benzyl alcohol dehydrogenase",
+          "coniferyl alcohol dehydrogenase"
+        ],
+        "sysname": "aryl-alcohol:NAD+ oxidoreductase",
+        "official_reaction": "an aromatic alcohol + NAD+ = an aromatic aldehyde + NADH + H+ [RN:R01487]",
+        "transferred_to": null,
+        "kegg_comment": "A group of enzymes with broad specificity towards primary alcohols with an aromatic or cyclohex-1-ene ring, but with low or no activity towards short-chain aliphatic alcohols."
+      },
+      {
+        "step_index_1based": 3,
+        "step_id": "S3",
+        "enzyme_name": "benzaldehyde dehydrogenase (NAD+)",
+        "ec_number": "1.2.1.28",
+        "ec_normalized": "1.2.1.28",
+        "reaction_summary_names": "3-Chlorobenzaldehyde + NAD+ + water -> 3-Chlorobenzoate + NADH + H+",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "benzaldehyde dehydrogenase (NAD+)",
+          "benzaldehyde (NAD+) dehydrogenase",
+          "benzaldehyde dehydrogenase (NAD+)"
+        ],
+        "sysname": "benzaldehyde:NAD+ oxidoreductase",
+        "official_reaction": "benzaldehyde + NAD+ + H2O = benzoate + NADH + 2 H+ [RN:R01419]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 4,
+        "step_id": "S4",
+        "enzyme_name": "chlorobenzoate 1,2-dioxygenase",
+        "ec_number": "1.14.12.3",
+        "ec_normalized": "1.14.12.3",
+        "reaction_summary_names": "3-Chlorobenzoate + NADH + oxygen -> 2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate + NAD+",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "benzene 1,2-dioxygenase",
+          "benzene hydroxylase",
+          "benzene dioxygenase"
+        ],
+        "sysname": "benzene,NADH:oxygen oxidoreductase (1,2-hydroxylating)",
+        "official_reaction": "benzene + NADH + H+ + O2 = cis-cyclohexa-3,5-diene-1,2-diol + NAD+ [RN:R03543]",
+        "transferred_to": null,
+        "kegg_comment": "A system, containing a reductase which is an iron-sulfur flavoprotein (FAD), an iron-sulfur oxygenase and ferredoxin. Requires Fe2+."
+      },
+      {
+        "step_index_1based": 5,
+        "step_id": "S5",
+        "enzyme_name": "2,3-dihydro-2,3-dihydroxybenzoate dehydrogenase",
+        "ec_number": "1.3.1.19",
+        "ec_normalized": "1.3.1.19",
+        "reaction_summary_names": "2,3-dihydro-2,3-dihydroxy-3-chlorobenzoate + NAD+ -> 3-Chlorocatechol + carbon dioxide + NADH",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "cis-1,2-dihydrobenzene-1,2-diol dehydrogenase",
+          "cis-benzene glycol dehydrogenase",
+          "cis-1,2-dihydrocyclohexa-3,5-diene (nicotinamide adenine dinucleotide) oxidoreductase"
+        ],
+        "sysname": "cis-1,2-dihydrobenzene-1,2-diol:NAD+ oxidoreductase",
+        "official_reaction": "cis-1,2-dihydrobenzene-1,2-diol + NAD+ = catechol + NADH + H+ [RN:R00812]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 6,
+        "step_id": "S6",
+        "enzyme_name": "chlorocatechol 1,2-dioxygenase",
+        "ec_number": "1.13.11.41",
+        "ec_normalized": "1.13.11.41",
+        "reaction_summary_names": "3-Chlorocatechol + oxygen -> 3-Chloromuconate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "2,4'-dihydroxyacetophenone dioxygenase",
+          "(4-hydroxybenzoyl)methanol oxygenase"
+        ],
+        "sysname": "2,4'-dihydroxyacetophenone oxidoreductase (C-C-bond-cleaving)",
+        "official_reaction": "2,4'-dihydroxyacetophenone + O2 = 4-hydroxybenzoate + formate [RN:R01305]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 7,
+        "step_id": "S7",
+        "enzyme_name": "chloromuconate cycloisomerase",
+        "ec_number": "5.5.1.7",
+        "ec_normalized": "5.5.1.7",
+        "reaction_summary_names": "3-Chloromuconate -> (+)-2-chloro-4-carboxymethylenebut-2-en-4-olide",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "chloromuconate cycloisomerase",
+          "muconate cycloisomerase II",
+          "2-chloro-2,5-dihydro-5-oxofuran-2-acetate lyase (decyclizing)",
+          "2-chloro-2,5-dihydro-5-oxofuran-2-acetate lyase (ring-opening)"
+        ],
+        "sysname": "(2R)-2-chloro-2,5-dihydro-5-oxofuran-2-acetate lyase (ring-opening)",
+        "official_reaction": "(2R)-2-chloro-2,5-dihydro-5-oxofuran-2-acetate = 3-chloro-cis,cis-muconate [RN:R04259]",
+        "transferred_to": null,
+        "kegg_comment": "Requires Mn2+. The product of cycloisomerization of 3-chloro-cis,cis-muconate spontaneously eliminates chloride to produce cis-4-carboxymethylenebut-2-en-4-olide. Also acts on 2-chloro-cis,cis-muconate. Not identical with EC 5.5.1.1 (muconate cycloisomerase) or EC 5.5.1.11 (dichloromuconate cycloisomerase)."
+      },
+      {
+        "step_index_1based": 8,
+        "step_id": "S8",
+        "enzyme_name": null,
+        "ec_number": null,
+        "reaction_summary_names": "(+)-2-chloro-4-carboxymethylenebut-2-en-4-olide -> cis-dienelactone + chloride + H+",
+        "snapshot_status": "NO_EC",
+        "accepted_names": [],
+        "official_reaction": null,
+        "transferred_to": null
+      },
+      {
+        "step_index_1based": 9,
+        "step_id": "S9",
+        "enzyme_name": "dienelactone hydrolase",
+        "ec_number": "3.1.1.45",
+        "ec_normalized": "3.1.1.45",
+        "reaction_summary_names": "cis-dienelactone + water -> maleylacetate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "carboxymethylenebutenolidase",
+          "maleylacetate enol-lactonase",
+          "dienelactone hydrolase",
+          "carboxymethylene butenolide hydrolase"
+        ],
+        "sysname": "4-carboxymethylenebut-2-en-4-olide lactonohydrolase",
+        "official_reaction": "4-carboxymethylenebut-2-en-4-olide + H2O = 4-oxohex-2-enedioate [RN:R03893]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 10,
+        "step_id": "S10",
+        "enzyme_name": "maleylacetate reductase",
+        "ec_number": "1.3.1.32",
+        "ec_normalized": "1.3.1.32",
+        "reaction_summary_names": "maleylacetate + NADH + H+ -> 3-oxoadipate + NAD+",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "maleylacetate reductase",
+          "maleolylacetate reductase"
+        ],
+        "sysname": "3-oxoadipate:NAD(P)+ oxidoreductase",
+        "official_reaction": "3-oxoadipate + NAD(P)+ = 2-maleylacetate + NAD(P)H + H+ [RN:R02988 R02989]",
+        "transferred_to": null,
+        "kegg_comment": null
+      },
+      {
+        "step_index_1based": 11,
+        "step_id": "S11",
+        "enzyme_name": "3-oxoadipate CoA-transferase",
+        "ec_number": "2.8.3.6",
+        "ec_normalized": "2.8.3.6",
+        "reaction_summary_names": "3-oxoadipate + succinyl-CoA -> 3-oxoadipyl-CoA + succinate",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "3-oxoadipate CoA-transferase",
+          "3-oxoadipate coenzyme A-transferase",
+          "3-oxoadipate succinyl-CoA transferase"
+        ],
+        "sysname": "succinyl-CoA:3-oxoadipate CoA-transferase",
+        "official_reaction": "succinyl-CoA + 3-oxoadipate = succinate + 3-oxoadipyl-CoA [RN:R02990]",
+        "transferred_to": null,
+        "kegg_comment": "The enzyme, often found in soil bacteria and fungi, is involved in the catabolism of a variety of aromatic compounds, including catechol and protocatechuate, which are degraded via 3-oxoadipate."
+      },
+      {
+        "step_index_1based": 12,
+        "step_id": "S12",
+        "enzyme_name": "3-oxoadipyl-CoA thiolase",
+        "ec_number": "2.3.1.174",
+        "ec_normalized": "2.3.1.174",
+        "reaction_summary_names": "3-oxoadipyl-CoA + coenzyme A -> succinyl-CoA + acetyl-CoA",
+        "snapshot_status": "ACTIVE",
+        "accepted_names": [
+          "3-oxoadipyl-CoA thiolase"
+        ],
+        "sysname": "succinyl-CoA:acetyl-CoA C-succinyltransferase",
+        "official_reaction": "succinyl-CoA + acetyl-CoA = CoA + 3-oxoadipyl-CoA [RN:R00829]",
+        "transferred_to": null,
+        "kegg_comment": "The enzyme from the bacterium Escherichia coli also has the activity of EC 2.3.1.223 (3-oxo-5,6-dehydrosuberyl-CoA thiolase)."
+      }
+    ]
+  },
+  "d3b_organism_facts": {
+    "status": "NA_IN_THIS_BATCH",
+    "reason": "Teacher Huang 2026-12-04 approval (Option B)"
+  },
+  "d4_trait_facts": {
+    "status": "NA_IN_THIS_BATCH",
+    "reason": "Teacher Huang 2026-12-04 approval (Option B)"
+  },
+  "d5_evidence_facts": {
+    "summary": {
+      "total_entries": 5,
+      "INTERNAL_KNOWLEDGE_ONLY": 3,
+      "MODEL_INFERENCE": 0,
+      "DATABASE_DIRECT_with_record_id": 0,
+      "DATABASE_DIRECT_without_record_id": 0,
+      "LITERATURE_DIRECT_with_record_id": 2,
+      "LITERATURE_DIRECT_without_record_id": 0,
+      "PREDICTED_BY_TOOL": 0,
+      "UNKNOWN": 0,
+      "all_internal_or_inference_missing_source": false,
+      "has_database_or_literature_direct": true,
+      "verified_id_lookup_counts": {
+        "PMID": {
+          "FOUND": 2
+        }
+      },
+      "verified_id_not_found_or_mismatch_candidates": [
+        {
+          "evidence_id": "EVID_001",
+          "id_type": "PMID",
+          "id": "6348021",
+          "from": "record_id",
+          "issue": "PMID_METADATA_MISMATCH_CANDIDATE",
+          "detail": "claimed locator='Worsey MJ, Williams PA (1975) J Bacteriol 124:7-13, Metabolism of toluene and xylenes by P' vs PubMed: Jahnke L, Klein HP (1983 Aug) Oxygen requirements for formation and activity of the squalene epoxidase in Saccharomyces "
+        },
+        {
+          "evidence_id": "EVID_002",
+          "id_type": "PMID",
+          "id": "16346588",
+          "from": "record_id",
+          "issue": "PMID_METADATA_MISMATCH_CANDIDATE",
+          "detail": "claimed locator='Dorn E, Hellwig M, Reineke W, Knackmuss HJ (1974) Arch Microbiol 99:61-70, Isolation and c' vs PubMed: Duvick JP, Sequeira L (1984 Jul) Interaction of Pseudomonas solanacearum with Suspension-Cultured Tobacco Cells and Tobacco"
+        }
+      ]
+    },
+    "entries": [
+      {
+        "evidence_id": "EVID_001",
+        "source_type": "LITERATURE_DIRECT",
+        "database": "PubMed",
+        "record_id": "6348021",
+        "locator": "Worsey MJ, Williams PA (1975) J Bacteriol 124:7-13, Metabolism of toluene and xylenes by Pseudomonas putida (arvilla) mt-2: evidence for a new function of the TOL plasmid",
+        "claim_scope": [
+          "Pseudomonas putida mt-2携带TOL质粒pWW0并经xylMABC上链途径氧化甲苯/二甲苯为相应苯甲酸",
+          "xylM/xylA编码二甲苯单加氧酶(EC 1.14.13.3)、xylB编码苯甲醇脱氢酶(EC 1.1.1.90)、xylC编码苯甲醛脱氢酶(EC 1.2.1.28)",
+          "mt-2为好氧、运动、革兰氏阴性、不产芽孢的土壤菌，约30 °C生长，DSM 3931保藏"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "VERIFIED_LOOKUP",
+          "lookups": [
+            {
+              "type": "PMID",
+              "id": "6348021",
+              "from": "record_id",
+              "status": "FOUND",
+              "title": "Oxygen requirements for formation and activity of the squalene epoxidase in Saccharomyces cerevisiae.",
+              "authors": [
+                "Jahnke L",
+                "Klein HP"
+              ],
+              "pubdate": "1983 Aug",
+              "source": "J Bacteriol",
+              "volume": "155",
+              "pages": "488-92"
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "EVID_002",
+        "source_type": "LITERATURE_DIRECT",
+        "database": "PubMed",
+        "record_id": "16346588",
+        "locator": "Dorn E, Hellwig M, Reineke W, Knackmuss HJ (1974) Arch Microbiol 99:61-70, Isolation and characterization of a 3-chlorobenzoate degrading pseudomonad",
+        "claim_scope": [
+          "Pseudomonas sp. B13以3-氯苯甲酸为唯一碳源生长",
+          "3-氯苯甲酸经3-氯儿茶酚、3-氯粘康酸、二烯内酯、马来酰乙酸至3-氧代己二酸的修饰型邻位裂解途径",
+          "氯以Cl-形式释放，脱羧释放CO2",
+          "B13为好氧革兰氏阴性土壤菌，30 °C、pH 7培养"
+        ],
+        "confidence": "high",
+        "snapshot_verification": {
+          "status": "VERIFIED_LOOKUP",
+          "lookups": [
+            {
+              "type": "PMID",
+              "id": "16346588",
+              "from": "record_id",
+              "status": "FOUND",
+              "title": "Interaction of Pseudomonas solanacearum with Suspension-Cultured Tobacco Cells and Tobacco Leaf Cell Walls In Vitro.",
+              "authors": [
+                "Duvick JP",
+                "Sequeira L"
+              ],
+              "pubdate": "1984 Jul",
+              "source": "Appl Environ Microbiol",
+              "volume": "48",
+              "pages": "199-205"
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "EVID_003",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": null,
+        "record_id": null,
+        "locator": null,
+        "claim_scope": [
+          "3-氧代己二酸经3-氧代己二酸辅酶A转移酶(EC 2.8.3.6)与3-氧代己二酰辅酶A硫解酶(EC 2.3.1.174)裂解为琥珀酰辅酶A与乙酰辅酶A（β-酮己二酸途径末端反应，pcaIJ/pcaI编码）"
+        ],
+        "confidence": "medium",
+        "snapshot_verification": {
+          "status": "INTERNAL_ONLY",
+          "lookups": []
+        }
+      },
+      {
+        "evidence_id": "EVID_004",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": null,
+        "record_id": null,
+        "locator": null,
+        "claim_scope": [
+          "甲苯双加氧酶(EC 1.14.12.11, todC1C2BA, Pseudomonas putida F1)可氧化3-氯甲苯生成氯代二氢二醇/氯代甲基儿茶酚",
+          "甲苯-4-单加氧酶(EC 1.14.13.23, Pseudomonas mendocina KR1)与甲苯2-单加氧酶(EC 1.14.13.-, Burkholderia cepacia G4)可对氯甲苯进行环羟基化"
+        ],
+        "confidence": "low",
+        "snapshot_verification": {
+          "status": "INTERNAL_ONLY",
+          "lookups": []
+        }
+      },
+      {
+        "evidence_id": "EVID_005",
+        "source_type": "INTERNAL_KNOWLEDGE_ONLY",
+        "database": null,
+        "record_id": null,
+        "locator": null,
+        "claim_scope": [
+          "2-卤代苯甲酸1,2-双加氧酶(EC 1.14.12.13, Burkholderia cepacia 2CBS)催化2-氯苯甲酸脱卤脱羧直接生成儿茶酚",
+          "3-氯儿茶酚经儿茶酚2,3-双加氧酶间位裂解生成5-氯-2-羟基粘康酸半醛并导致酶自杀失活"
+        ],
+        "confidence": "low",
+        "snapshot_verification": {
+          "status": "INTERNAL_ONLY",
+          "lookups": []
+        }
+      }
+    ]
+  }
+}
